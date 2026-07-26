@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blantyre Tech Meetup</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--surface-light);
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 0 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      background: rgba(37, 99, 235, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--surface-light);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Schedule */
+    .schedule-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .schedule-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-light);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .time {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .session-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .session-speaker {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Speakers */
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .speaker-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-light);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--surface-light);
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--text-muted);
+      border: 2px solid var(--primary);
+    }
+
+    .speaker-name {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .speaker-role {
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .speaker-bio {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* RSVP Form */
+    .rsvp-container {
+      background: var(--surface);
+      border: 1px solid var(--surface-light);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--surface-light);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-submit {
+      width: 100%;
+    }
+
+    .success-message {
+      display: none;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--surface-light);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.2rem; }
+      .schedule-card { grid-template-columns: 1fr; gap: 0.5rem; }
+      nav { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="logo">Blantyre<span>Tech</span></a>
+    <ul class="nav-links">
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <header class="hero">
+      <span class="badge">Next Edition: Last Friday of the Month</span>
+      <h1>Connecting Blantyre's Tech Community</h1>
+      <p>Join local developers, designers, and tech leaders for an evening of insightful talks, networking, and dynamic discussions.</p>
+      <a href="#rsvp" class="btn">Reserve Your Seat</a>
+    </header>
+
+    <!-- Schedule Section -->
+    <section id="schedule">
+      <h2 class="section-title">Event Schedule</h2>
+      <p class="section-subtitle">What to expect during the meetup.</p>
+
+      <div class="schedule-grid">
+        <div class="schedule-card">
+          <div class="time">17:30 - 18:00</div>
+          <div>
+            <div class="session-title">Arrival & Networking</div>
+            <div class="session-speaker">Welcome drinks and casual networking</div>
+          </div>
+        </div>
+
+        <div class="schedule-card">
+          <div class="time">18:00 - 18:45</div>
+          <div>
+            <div class="session-title">Building Scalable Mobile Solutions for Local Infrastructure</div>
+            <div class="session-speaker">Keynote by Chisomo Phiri</div>
+          </div>
+        </div>
+
+        <div class="schedule-card">
+          <div class="time">18:45 - 19:15</div>
+          <div>
+            <div class="session-title">Designing for Accessibility in Emerging Markets</div>
+            <div class="session-speaker">Workshop by Tendai Banda</div>
+          </div>
+        </div>
+
+        <div class="schedule-card">
+          <div class="time">19:15 - 20:00</div>
+          <div>
+            <div class="session-title">Open Mic & Panel Discussion</div>
+            <div class="session-speaker">Community Q&A and upcoming project demos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speakers Section -->
+    <section id="speakers">
+      <h2 class="section-title">Featured Speakers</h2>
+      <p class="section-subtitle">Learn from industry practitioners driving innovation.</p>
+
+      <div class="speaker-grid">
+        <div class="speaker-card">
+          <div class="avatar">CP</div>
+          <h3 class="speaker-name">Chisomo Phiri</h3>
+          <p class="speaker-role">Lead Systems Architect</p>
+          <p class="speaker-bio">Specializes in distributed systems and offline-first mobile applications designed for low-bandwidth environments.</p>
+        </div>
+
+        <div class="speaker-card">
+          <div class="avatar">TB</div>
+          <h3 class="speaker-name">Tendai Banda</h3>
+          <p class="speaker-role">Product Designer</p>
+          <p class="speaker-bio">Passionate about user-centered design, digital accessibility, and crafting intuitive experiences for diverse audiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp">
+      <h2 class="section-title" style="text-align: center;">Join Us</h2>
+      <p class="section-subtitle" style="text-align: center;">Seats are free but limited. Reserve yours below.</p>
+
+      <div class="rsvp-container">
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" placeholder="e.g. Alex Banda" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="alex@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="role">Primary Area of Interest</label>
+            <select id="role" required>
+              <option value="" disabled selected>Select your domain</option>
+              <option value="engineering">Software Engineering</option>
+              <option value="design">UI/UX Design</option>
+              <option value="data">Data & Analytics</option>
+              <option value="product">Product Management</option>
+              <option value="student">Student / Enthusiast</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn form-submit">Confirm Registration</button>
+        </form>
+
+        <div id="success-message" class="success-message">
+          🎉 You're on the list! We've sent a confirmation details to your email.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Blantyre Tech Community. Built for open collaboration.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple front-end RSVP form handling
+    document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Hide the form and show the success message
+      this.style.display = 'none';
+      document.getElementById('success-message').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
